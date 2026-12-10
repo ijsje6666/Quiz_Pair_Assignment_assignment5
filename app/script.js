@@ -7,6 +7,8 @@ let correctCount = 0
 let score = 0
 let streak = 0
 let bestScore = 0
+let answered = false
+let results = []
 
 //An array containing all 8 true or false questions
 const questions =
