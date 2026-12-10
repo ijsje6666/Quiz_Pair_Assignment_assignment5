@@ -136,6 +136,15 @@ function showResult() {
         "%) and " + score + " points. " + message;
     quizScreen.classList.add("hidden");
     resultScreen.classList.remove("hidden");
+    answersList.textContent = "";
+    for (let i = 0; i < questions.length; i++) {
+        const listItem = document.createElement("li");
+        const mark = results[i] ? "✓ " : "✗ ";
+        const correctAnswer = answers[i] ? "True" : "False";
+        listItem.textContent = mark + questions[i] +
+            " Correct answer: " + correctAnswer;
+        answersList.appendChild(listItem);
+    }
 }
 function resetGame() {
     currentIndex = 0;
