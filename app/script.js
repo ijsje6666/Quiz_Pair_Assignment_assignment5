@@ -43,27 +43,70 @@ const progress = document.getElementById("progress");
 const questionText = document.getElementById("question");
 const feedback = document.getElementById("feedback");
 
+const trueButton = document.getElementById("true-button");
+const falseButton = document.getElementById("false-button");
+const nextButton = document.getElementById("next-button");
+const scoreText = document.getElementById("score");
+
 //shows the progress with the questions
 function showQuestion() {
     progress.textContent = "Question " + (currentIndex + 1) + " of " + questions.length;
-
     questionText.textContent = questions[currentIndex];
-
     feedback.textContent = "";
 }
 //switches from the start screen to the questions
 startButton.addEventListener("click", function() {
-
     if (nameInput.value === "") {
         startMessage.textContent = "Please enter your name.";
     } else {
         playerName = nameInput.value;
-
         title.textContent = "Good luck, " + playerName + "!";
-
         startScreen.classList.add("hidden");
         quizScreen.classList.remove("hidden");
-
         showQuestion();
     }
+});
+function isCorrect(userAnswer, correctAnswer) {
+    return userAnswer === correctAnswer;
+}
+function checkAnswer(userAnswer) {
+    if (answered === true) {
+        return;
+    }
+    answered = true;
+    const correct = isCorrect(userAnswer, answers[currentIndex]);
+    results[currentIndex] = correct;
+    if (correct) {
+        correctCount++;
+        streak++;
+        if (streak >= 3) {
+            score += 15;
+            feedback.textContent = "Correct! +15";
+        } else {
+            score += 10;
+            feedback.textContent = "Correct! +10";
+        }
+        feedback.classList.add("correct");
+    } else {
+        feedback.textContent = "Wrong.";
+        feedback.classList.add("wrong");
+        streak = 0;
+    }
+    scoreText.textContent = "Score: " + score;
+}
+trueButton.addEventListener("click", function() {
+    checkAnswer(true);
+});
+falseButton.addEventListener("click", function() {
+    checkAnswer(false);
+});
+nextButton.addEventListener("click", function() {
+    if (answered === false) {
+        return;
+    }
+    currentIndex++;
+    answered = false;
+    feedback.classList.remove("correct");
+    feedback.classList.remove("wrong");
+    showQuestion();
 });
