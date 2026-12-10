@@ -48,6 +48,12 @@ const falseButton = document.getElementById("false-button");
 const nextButton = document.getElementById("next-button");
 const scoreText = document.getElementById("score");
 
+const resultScreen = document.getElementById("result-screen");
+const resultText = document.getElementById("result");
+const againButton = document.getElementById("again-button");
+const bestScoreText = document.getElementById("best-score");
+const answersList = document.getElementById("answers-list");
+
 //shows the progress with the questions
 function showQuestion() {
     progress.textContent = "Question " + (currentIndex + 1) + " of " + questions.length;
@@ -108,5 +114,41 @@ nextButton.addEventListener("click", function() {
     answered = false;
     feedback.classList.remove("correct");
     feedback.classList.remove("wrong");
+    if (currentIndex < questions.length) {
+        showQuestion();
+    } else {
+        showResult();
+    }
+});
+function showResult() {
+    const percentage = correctCount / questions.length * 100;
+    let message;
+    if (percentage >= 80) {
+        message = "Great job!";
+    } else if (percentage >= 50) {
+        message = "Not bad.";
+    } else {
+        message = "Keep practising.";
+    }
+    resultText.textContent = playerName + ", you got " +
+        correctCount + " of " + questions.length +
+        " right (" + percentage.toFixed(0) +
+        "%) and " + score + " points. " + message;
+    quizScreen.classList.add("hidden");
+    resultScreen.classList.remove("hidden");
+}
+function resetGame() {
+    currentIndex = 0;
+    correctCount = 0;
+    score = 0;
+    streak = 0;
+    answered = false;
+    results = [];
+    scoreText.textContent = "Score: 0";
+    resultScreen.classList.add("hidden");
+    quizScreen.classList.remove("hidden");
     showQuestion();
+}
+againButton.addEventListener("click", function() {
+    resetGame();
 });
