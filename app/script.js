@@ -145,6 +145,13 @@ function showResult() {
             " Correct answer: " + correctAnswer;
         answersList.appendChild(listItem);
     }
+    if (correctCount === questions.length) {
+        resultText.textContent += " PERFECT SCORE! You're a Balatro master!";
+    }
+    if (score > bestScore) {
+        bestScore = score;
+    }
+    bestScoreText.textContent = "Best score: " + bestScore;
 }
 function resetGame() {
     currentIndex = 0;
