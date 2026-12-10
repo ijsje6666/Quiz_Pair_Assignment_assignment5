@@ -30,3 +30,40 @@ const answers =
         false,
         true,
         true]
+
+const startButton = document.getElementById("start-button");
+const nameInput = document.getElementById("name-input");
+const startMessage = document.getElementById("start-message");
+
+const startScreen = document.getElementById("start-screen");
+const quizScreen = document.getElementById("quiz-screen");
+
+const title = document.getElementById("title");
+const progress = document.getElementById("progress");
+const questionText = document.getElementById("question");
+const feedback = document.getElementById("feedback");
+
+//shows the progress with the questions
+function showQuestion() {
+    progress.textContent = "Question " + (currentIndex + 1) + " of " + questions.length;
+
+    questionText.textContent = questions[currentIndex];
+
+    feedback.textContent = "";
+}
+//switches from the start screen to the questions
+startButton.addEventListener("click", function() {
+
+    if (nameInput.value === "") {
+        startMessage.textContent = "Please enter your name.";
+    } else {
+        playerName = nameInput.value;
+
+        title.textContent = "Good luck, " + playerName + "!";
+
+        startScreen.classList.add("hidden");
+        quizScreen.classList.remove("hidden");
+
+        showQuestion();
+    }
+});
